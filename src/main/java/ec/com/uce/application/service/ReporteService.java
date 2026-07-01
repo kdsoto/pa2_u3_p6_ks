@@ -1,5 +1,6 @@
 package ec.com.uce.application.service;
 
+import ec.com.uce.application.interceptor.TiempoGuardar;
 import java.time.LocalDate;
 
 import ec.com.uce.domain.model.Reporte;
@@ -15,7 +16,11 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepository;
 
+    @TiempoGuardar
     public void guardar(Reporte reporte) {
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("Nombre del hilo ReporteService: " + nombreHilo);
+        System.out.println("ID: " + Thread.currentThread().threadId());
         this.reporteRepository.persist(reporte);
     }
 

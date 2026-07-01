@@ -36,12 +36,14 @@ public class FacturaService {
         this.facturaRepository.persist(factura);
 
         Reporte reporte = new Reporte();
+        reporte.setFactura(factura);
 
         this.reporteService.guardar(reporte);
 
         Mail mail = new Mail();
         mail.setAsunto("Reporte Generado");
         mail.setDestinatario("cetelloa@uce.edu.ec");
+        mail.setFactura(factura);
         this.mailService.guardar(mail);
 
     }
