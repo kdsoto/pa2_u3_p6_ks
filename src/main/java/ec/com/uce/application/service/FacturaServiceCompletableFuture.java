@@ -3,13 +3,15 @@ package ec.com.uce.application.service;
 import java.time.LocalDate;
 import java.util.concurrent.CompletableFuture;
 
-import ec.com.uce.application.interceptor.TiempoGuardar;
+import ec.com.uce.application.interceptor.Auditar;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infraestructure.repository.FacturaRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+
+
 
 @ApplicationScoped
 public class FacturaServiceCompletableFuture {
@@ -23,7 +25,7 @@ public class FacturaServiceCompletableFuture {
     @Inject
     private MailService mailService;
 
-    @TiempoGuardar
+    @Auditar
     public void guardar(Factura factura) {
 
         String nombreHilo = Thread.currentThread().getName();

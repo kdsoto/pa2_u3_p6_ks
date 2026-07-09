@@ -1,15 +1,20 @@
 package ec.com.uce.application.interceptor;
 
+import ec.com.uce.application.service.AuditoriaService;
 import jakarta.annotation.Priority;
+import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
 @Interceptor
-@TiempoGuardar
+@Auditar
 @Priority(Interceptor.Priority.APPLICATION)
-public class TiempoGuardarInterceptor {
+public class AuditarInterceptor {
 
+    @Inject
+    private AuditoriaService auditarService;
+    
     @AroundInvoke
     public Object medirTiempoGuardar(InvocationContext context) throws Exception {
         long inicio = System.currentTimeMillis();

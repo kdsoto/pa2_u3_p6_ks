@@ -7,7 +7,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-import ec.com.uce.application.interceptor.TiempoGuardar;
+import ec.com.uce.application.interceptor.Auditar;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
@@ -30,7 +30,7 @@ public class FacturaServiceParalelo {
     @Inject
     private MailServiceTarea mailServiceTarea;
 
-    @TiempoGuardar
+    @Auditar
     public void guardar(Factura factura) throws InterruptedException, ExecutionException {
 
         String nombreHilo = Thread.currentThread().getName();
