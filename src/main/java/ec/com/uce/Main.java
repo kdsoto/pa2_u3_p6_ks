@@ -1,9 +1,7 @@
 package ec.com.uce;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-
+import ec.com.uce.domain.model.Cliente;
 import ec.com.uce.application.service.ReporteService;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Reporte;
@@ -11,6 +9,7 @@ import ec.com.uce.infraestructure.repository.FacturaRepositoryImpl;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 
 @QuarkusMain
@@ -28,6 +27,9 @@ public class Main {
         @Inject
         private FacturaRepositoryImpl facturaRepository;
 
+        @Inject
+        EntityManager entityManager;
+
         @Override
         @Transactional
         public int run(String... args) throws Exception {
@@ -39,7 +41,17 @@ public class Main {
             factura.setRuc("9999999999001");
             this.facturaRepository.persist(factura);
 
-            List<Reporte> lista = new ArrayList<>();
+            for (int i = 1; i <= 500; i++) {
+                Cliente cliente = new Cliente();
+                cliente.setNombre("Nombre " + i);
+                cliente.setApellido("Apellido " + i);
+                cliente.setCorreo("cliente" + i + "@correo.com");
+                cliente.setTelefono(String.format("09%08d", i));
+                cliente.setDireccion("Direccion " + i);
+                this.entityManager.persist(cliente);
+            }
+
+            java.util.List<Reporte> lista = new java.util.ArrayList<>();
 
             for (int i = 0; i < 10; i++) {
                 Reporte r = new Reporte();
@@ -52,7 +64,7 @@ public class Main {
                 lista.add(r);
             }
             
-            reporteService.guardarListReportes(lista);
+            this.reporteService.guardarListReportes(lista);
             return 0;
         }
     }
