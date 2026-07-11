@@ -12,6 +12,7 @@ public class AuditoriaService {
     @Inject
     private ec.com.uce.infraestructure.repository.AuditoriaRepository auditoriaRepository;
 
+    @Transactional
     public void insertar(Auditoria auditoria){
         this.auditoriaRepository.insertar(auditoria);
     }

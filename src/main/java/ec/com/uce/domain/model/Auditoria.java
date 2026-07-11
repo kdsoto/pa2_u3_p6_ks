@@ -25,13 +25,13 @@ public class Auditoria {
     @Column(name = "audi_nombre_metodo")
     private String nombreMetodo;
  
-    @Column(name = "audi_argumentos")
+    @Column(name = "audi_argumentos", length = 255)
     private String argumentos;
  
     @Column(name = "audi_fecha_hora_ejecucion")
     private LocalDateTime fechaHoraEjecucion;
  
     @Column(name = "audi_tiempo_ejecucion")
-    private Integer tiempoEjecucionMs;
+    private Long tiempoEjecucionMs;
  
 }

@@ -1,7 +1,6 @@
 package ec.com.uce.application.service;
 
 import ec.com.uce.application.interceptor.Auditar;
-import java.time.LocalDate;
 import java.util.List;
 
 import ec.com.uce.domain.model.Reporte;
@@ -17,28 +16,25 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepository;
 
-    @Auditar
     public void guardar(Reporte reporte) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del hilo ReporteService: " + nombreHilo);
         System.out.println("ID: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(3000); // Simula un retraso de 2 segundos
-        } catch (Exception e) {
-        }
         this.reporteRepository.persist(reporte);
+    }
+
+    public void guardarListReportesParalelo(List<Reporte> reportes) {
+        this.guardarListReportes(reportes);
     }
 
     @Auditar
     public void guardarListReportes(List<Reporte> reportes) {
-        String nombreHilo = Thread.currentThread().getName();
-        System.out.println("Nombre del hilo ReporteService: " + nombreHilo);
-        System.out.println("ID: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(3000); // Simula un retraso de 2 segundos
-        } catch (Exception e) {
+        for (Reporte reporte : reportes) {
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("Nombre del hilo ReporteService: " + nombreHilo);
+            System.out.println("ID: " + Thread.currentThread().threadId());
+            this.reporteRepository.persist(reporte);
         }
-        this.reporteRepository.persist(reportes);
     }
 
 }
