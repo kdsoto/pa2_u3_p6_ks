@@ -1,11 +1,11 @@
 package ec.com.uce.application.service;
 
+
 import java.util.List;
 
+import ec.com.uce.application.interceptor.Auditar;
 import ec.com.uce.domain.model.Cliente;
-import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infraestructure.repository.ClienteRepositoryImpl;
-import ec.com.uce.infraestructure.repository.ReporteRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -29,8 +29,32 @@ public class ClienteService {
         return this.clienteRepository.listAll();
     }
 
-    public void guardarListClientes(List<Cliente> clientes) {
-        this.clienteRepository.guardarListClientes(clientes);
+    // Secuencial
+    @Auditar
+    public void guardarSecuencial(List<Cliente> clientes) {
+
+        long inicio = System.currentTimeMillis();
+
+        clientes.forEach(clienteRepository::persist);
+
+        long fin = System.currentTimeMillis();
+
+        System.out.println("--------------------------------");
+        System.out.println("Tiempo Secuencial: " + (fin - inicio) + " ms");
+    }
+
+    // Paralelo (Fork-Join)
+    @Auditar
+    public void guardarParalelo(List<Cliente> clientes) {
+
+        long inicio = System.currentTimeMillis();
+
+        clientes.parallelStream().forEach(clienteRepository::persist);
+
+        long fin = System.currentTimeMillis();
+
+        System.out.println("--------------------------------");
+        System.out.println("Tiempo Paralelo: " + (fin - inicio) + " ms");
     }
 
 }

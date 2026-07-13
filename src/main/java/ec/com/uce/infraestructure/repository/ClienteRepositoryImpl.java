@@ -12,13 +12,6 @@ import jakarta.transaction.Transactional;
 public class ClienteRepositoryImpl implements PanacheRepositoryBase<Cliente, Integer> {
 
     public void guardarListClientes(List<Cliente> clientes) {
-        String nombreHilo = Thread.currentThread().getName();
-        System.out.println("Nombre del hilo ClienteRepositoryImpl: " + nombreHilo);
-        System.out.println("ID: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(3000);
-        } catch (Exception e) {
-        }
         this.persist(clientes);
     }
 

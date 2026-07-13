@@ -23,8 +23,11 @@ public class ReporteService {
         this.reporteRepository.persist(reporte);
     }
 
+    @Auditar
     public void guardarListReportesParalelo(List<Reporte> reportes) {
-        this.guardarListReportes(reportes);
+        reportes.parallelStream().forEach(rep -> {
+            this.reporteRepository.persist(rep);
+        });
     }
 
     @Auditar
